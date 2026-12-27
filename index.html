@@ -90,4 +90,679 @@
 
       <!-- Desktop Nav -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-        <a href="#conditions" class="hover
+        <a href="#conditions" class="hover:text-brand-700 transition" data-i18n="nav_conditions">बीमारियाँ</a>
+        <a href="#treatments" class="hover:text-brand-700 transition" data-i18n="nav_treatments">उपचार</a>
+        <a href="#about" class="hover:text-brand-700 transition" data-i18n="nav_about">डॉक्टर के बारे में</a>
+        <a href="#location" class="hover:text-brand-700 transition" data-i18n="nav_location">समय व पता</a>
+        <a href="#book" class="bg-brand-700 hover:bg-brand-800 text-white px-4 py-2 rounded-lg transition shadow-sm" data-i18n="nav_book">अपॉइंटमेंट बुक करें</a>
+      </nav>
+
+      <!-- Language Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="langToggle" onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition cursor-pointer">
+          <span>🌐</span>
+          <span id="langLabel">English</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="#conditions" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-700" data-i18n="nav_conditions">बीमारियाँ</a>
+      <a href="#treatments" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-700" data-i18n="nav_treatments">उपचार</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-700" data-i18n="nav_about">डॉक्टर के बारे में</a>
+      <a href="#location" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-700" data-i18n="nav_location">समय व पता</a>
+      <a href="#book" onclick="toggleMobileMenu()" class="block py-2.5 text-center bg-brand-700 text-white rounded-lg" data-i18n="nav_book">अपॉइंटमेंट बुक करें</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-gradient-to-br from-brand-50 via-white to-teal-50 pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-white border border-amber-300 text-amber-800 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-sm">
+          <span>⭐</span>
+          <span data-i18n="hero_badge">15+ वर्षों का विश्वसनीय क्लिनिकल अनुभव</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight" data-i18n="hero_title">
+          दर्द से पाएं स्थायी राहत — बिना अनावश्यक ऑपरेशन के
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="hero_desc">
+          कार्तिकेय फिजियोथेरेपी एंड रिहैबिलिटेशन क्लिनिक, लालकुआं में कमर दर्द, सर्वाइकल, लकवा, घुटने के दर्द और फ्रैक्चर के बाद की जकड़न का आधुनिक मशीनों व विशेषज्ञ हाथों द्वारा सुरक्षित और वैज्ञानिक उपचार।
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#book" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition text-sm sm:text-base">
+            <span>💬</span>
+            <span data-i18n="btn_wa_book">WhatsApp पर अपॉइंटमेंट बुक करें</span>
+          </a>
+          <a href="#" class="call-link inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-brand-800 border-2 border-brand-700 font-bold px-6 py-3.5 rounded-xl transition text-sm sm:text-base">
+            <span>📞</span>
+            <span data-i18n="btn_call">अभी कॉल करें</span>
+          </a>
+        </div>
+
+        <!-- Live Open Status Pill -->
+        <div class="pt-1 flex items-center gap-2 text-xs sm:text-sm font-semibold">
+          <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="statusText" class="text-slate-700"></span>
+        </div>
+      </div>
+
+      <!-- Trust Stats Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 grid grid-cols-2 gap-4">
+          <div class="bg-brand-50 rounded-2xl p-4 text-center">
+            <div class="text-3xl font-extrabold text-brand-700">15+</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1" data-i18n="stat_exp">वर्षों का अनुभव</div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-4 text-center">
+            <div class="text-3xl font-extrabold text-amber-600">25+</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1" data-i18n="stat_cond">बीमारियों का उपचार</div>
+          </div>
+          <div class="bg-emerald-50 rounded-2xl p-4 text-center">
+            <div class="text-3xl font-extrabold text-emerald-600">100%</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1" data-i18n="stat_care">व्यक्तिगत देखभाल</div>
+          </div>
+          <div class="bg-sky-50 rounded-2xl p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-sky-700">🏠</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1" data-i18n="stat_home">होम विजिट सुविधा</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conditions We Treat (Filterable) -->
+  <section id="conditions" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-brand-700 font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="cond_kicker">संपूर्ण फिजियोथेरेपी समाधान</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-i18n="cond_title">हम किन बीमारियों का इलाज करते हैं?</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="cond_sub">लगभग हर प्रकार की नस, हड्डी, जोड़ और मांसपेशी से जुड़ी समस्या का इलाज एक ही छत के नीचे। अपनी समस्या चुनने के लिए नीचे क्लिक करें:</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="categoryTabs" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+
+      <!-- Conditions Grid -->
+      <div id="conditionsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Our Treatments -->
+  <section id="treatments" class="py-14 sm:py-20 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-brand-700 font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="treat_kicker">आधुनिक तकनीक व थेरेपी</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-i18n="treat_title">हमारी प्रमुख सेवाएं</h2>
+      </div>
+      <div id="treatmentsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- About Doctor (Strictly Male Illustration) -->
+  <section id="about" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-5 flex justify-center">
+        <div class="w-full max-w-sm bg-gradient-to-b from-brand-50 to-teal-100 rounded-3xl p-8 border border-brand-200 text-center shadow-lg">
+          <!-- Male Physiotherapist SVG Avatar -->
+          <div class="w-36 h-36 mx-auto bg-white rounded-full flex items-center justify-center shadow-md border-4 border-brand-600 mb-5">
+            <svg viewBox="0 0 120 120" class="w-28 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="40" r="20" fill="#FDE68A"/>
+              <path d="M40 36C40 24 49 18 60 18C71 18 80 24 80 36C76 30 68 28 60 28C52 28 44 30 40 36Z" fill="#1E293B"/>
+              <path d="M26 104C26 80 41 68 60 68C79 68 94 80 94 104H26Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+              <path d="M52 68L60 88L68 68" fill="#0F766E"/>
+              <path d="M45 72C45 86 52 94 60 94C68 94 75 86 75 72" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="75" cy="92" r="5" fill="#0F766E"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-900" data-i18n="doc_name">डॉ. विनोद शर्मा</h3>
+          <p class="text-sm font-semibold text-brand-700 mt-1" data-i18n="doc_role">सीनियर फिजियोथेरेपिस्ट एवं न्यूरो-रिहैब विशेषज्ञ</p>
+          <div class="mt-4 inline-block bg-brand-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-full" data-i18n="doc_exp_badge">15+ वर्षों का अनुभव</div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <span class="text-brand-700 font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="about_kicker">क्लिनिक का परिचय</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900" data-i18n="about_title">सही जांच, ईमानदार सलाह और तेज रिकवरी</h2>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base" data-i18n="about_p1">
+          डॉ. विनोद शर्मा पिछले 15+ वर्षों से लालकुआं और आसपास के क्षेत्र में मरीजों की सेवा कर रहे हैं। हमारा मानना है कि हर मरीज की समस्या अलग होती है, इसलिए केवल मशीन लगाने के बजाय दर्द की जड़ समझकर एक्सरसाइज, मैनुअल थेरेपी और आधुनिक इलेक्ट्रोथेरेपी का सही संयोजन किया जाता है।
+        </p>
+        <ul class="space-y-2.5 pt-2 text-sm sm:text-base font-medium text-slate-700">
+          <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span data-i18n="about_b1">लकवा (स्ट्रोक) व बुजुर्ग मरीजों के लिए विशेष रिहैब व चलने का प्रशिक्षण।</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span data-i18n="about_b2">साफ-सुथरा, सुरक्षित क्लिनिक वातावरण और किफायती शुल्क।</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span data-i18n="about_b3">जो मरीज क्लिनिक नहीं आ सकते, उनके लिए घर पर (Home Visit) थेरेपी सुविधा।</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Form -->
+  <section id="book" class="py-14 sm:py-20 bg-brand-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-4xl font-extrabold" data-i18n="book_title">WhatsApp पर तुरंत अपॉइंटमेंट बुक करें</h2>
+        <p class="text-teal-100 mt-2 text-sm sm:text-base" data-i18n="book_sub">नीचे जानकारी भरें — बटन दबाते ही आपका पूरा मैसेज सीधे हमारे WhatsApp पर तैयार होकर खुल जाएगा।</p>
+      </div>
+
+      <form id="bookingForm" onsubmit="submitWhatsApp(event)" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_name">मरीज का नाम *</label>
+          <input type="text" id="pName" required class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" data-i18n-placeholder="ph_name" placeholder="अपना पूरा नाम लिखें" />
+        </div>
+        <div>
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_age">उम्र (वर्ष) *</label>
+          <input type="number" id="pAge" required min="1" max="110" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" placeholder="उदा. 45" />
+        </div>
+        <div>
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_phone">मोबाइल नंबर *</label>
+          <input type="tel" id="pPhone" required class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" data-i18n-placeholder="ph_phone" placeholder="10 अंकों का मोबाइल नंबर" />
+        </div>
+        <div>
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_date">तारीख चुनें *</label>
+          <input type="date" id="pDate" required class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+        </div>
+        <div>
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_slot">पसंद का समय *</label>
+          <select id="pSlot" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 bg-white">
+            <option value="Morning (9:00 AM - 1:00/2:00 PM)" data-i18n="slot_m">सुबह (9:00 – दोपहर 1:00/2:00 लगभग)</option>
+            <option value="Evening (3:00 PM - 7:00 PM)" data-i18n="slot_e">शाम (3:00 – 7:00 बजे)</option>
+            <option value="Sunday (Prior Appointment)" data-i18n="slot_s">रविवार (पूर्व अपॉइंटमेंट)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_type">विजिट का प्रकार *</label>
+          <select id="pType" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 bg-white">
+            <option value="Clinic Visit" data-i18n="type_c">क्लिनिक विजिट (Clinic Visit)</option>
+            <option value="Home Visit" data-i18n="type_h">होम विजिट (घर पर इलाज)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_problem">मुख्य समस्या / बीमारी</label>
+          <input type="text" id="pProblem" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" data-i18n-placeholder="ph_problem" placeholder="जैसे: कमर दर्द, सर्वाइकल, लकवा, घुटने का दर्द..." />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs sm:text-sm font-bold mb-1" data-i18n="f_note">अतिरिक्त जानकारी (वैकल्पिक)</label>
+          <textarea id="pNote" rows="2" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" data-i18n-placeholder="ph_note" placeholder="दर्द कब से है या कोई अन्य जानकारी..."></textarea>
+        </div>
+        <div class="sm:col-span-2 pt-2">
+          <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base cursor-pointer">
+            <span>💬</span>
+            <span data-i18n="btn_submit">WhatsApp पर अपॉइंटमेंट भेजें</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Timings, Address & Google Maps -->
+  <section id="location" class="py-14 sm:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 flex flex-col justify-between space-y-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-4" data-i18n="loc_title">क्लिनिक का समय व पता</h2>
+          <div class="space-y-3 text-sm sm:text-base">
+            <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100">
+              <div class="font-bold text-brand-900" data-i18n="days_ms">सोमवार से शनिवार</div>
+              <div class="text-slate-700 mt-1" data-i18n="time_m">☀️ सुबह: 9:00 – दोपहर 1:00/2:00 बजे (लगभग)</div>
+              <div class="text-slate-700" data-i18n="time_e">🌆 शाम: 3:00 – शाम 7:00 बजे</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-bold text-amber-900" data-i18n="day_sun">रविवार: केवल पूर्व अपॉइंटमेंट द्वारा</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-slate-200">
+          <div class="flex items-start gap-3">
+            <span class="text-xl">📍</span>
+            <p class="text-sm sm:text-base text-slate-700 font-medium" data-i18n="full_addr">
+              कार्तिकेय फिजियोथेरेपी एंड रिहैबिलिटेशन क्लिनिक, रेलवे स्टेशन के पास, नैनीताल बैंक के सामने, लालकुआं, जिला नैनीताल, उत्तराखंड - 262402
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a id="mapDirLink" target="_blank" rel="noopener" href="https://maps.google.com/?q=Kartikeya+Physiotherapy+Lalkuan+Uttarakhand" class="flex-1 text-center bg-brand-700 hover:bg-brand-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition" data-i18n="btn_dir">🗺️ Google Maps पर रास्ता देखें</a>
+            <button onclick="copyAddress()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer" data-i18n="btn_copy_addr">📋 पता कॉपी करें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-md border border-slate-200 min-h-[340px]">
+        <iframe
+          title="Clinic Location Map"
+          class="w-full h-full min-h-[340px]"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Kartikeya%20Physiotherapy%20Lalkuan%20Uttarakhand&t=&z=16&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-12 sm:py-16 bg-white border-t border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-slate-900 mb-8" data-i18n="faq_title">अक्सर पूछे जाने वाले सवाल</h2>
+      <div id="faqList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 px-4 text-center text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <div class="font-bold text-white text-base" data-i18n="clinic_full">कार्तिकेय फिजियोथेरेपी एंड रिहैबिलिटेशन क्लिनिक</div>
+      <p data-i18n="top_loc">रेलवे स्टेशन के पास, नैनीताल बैंक के सामने, लालकुआं</p>
+      <p class="text-teal-300 font-semibold">📞 +91 97612 30211</p>
+      <p class="text-slate-400 pt-2">© 2026 Kartikeya Physiotherapy &amp; Rehabilitation Clinic. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 p-2 grid grid-cols-2 gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+    <a href="#" class="call-link flex items-center justify-center gap-2 bg-brand-700 text-white font-bold py-2.5 rounded-xl text-sm">
+      <span>📞</span><span data-i18n="mob_call">कॉल करें</span>
+    </a>
+    <a href="#book" class="flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-2.5 rounded-xl text-sm">
+      <span>💬</span><span data-i18n="mob_wa">WhatsApp बुक</span>
+    </a>
+  </div>
+
+  <!-- Desktop Floating WhatsApp Button -->
+  <a href="#book" class="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-5 py-3.5 rounded-full shadow-xl transition hover:scale-105">
+    <span class="text-lg">💬</span>
+    <span data-i18n="float_wa">WhatsApp अपॉइंटमेंट</span>
+  </a>
+
+  <script>
+    // =====================================================================
+    // क्लिनिक का WhatsApp और कॉल नंबर (अपडेट किया जा चुका है)
+    // =====================================================================
+    const CLINIC_WHATSAPP = "919761230211";
+    const CLINIC_PHONE    = "+919761230211";
+    // =====================================================================
+
+    let currentLang = 'hi'; // डिफ़ॉल्ट भाषा: हिन्दी
+    let activeCategory = 'all';
+
+    const i18n = {
+      hi: {
+        lang_btn: "English",
+        top_loc: "रेलवे स्टेशन के पास, नैनीताल बैंक के सामने, लालकुआं",
+        top_time: "🕒 सुबह 9:00–1:00/2:00 (लगभग) | शाम 3:00–7:00",
+        home_visit_badge: "🏠 होम विजिट उपलब्ध",
+        clinic_short: "कार्तिकेय फिजियोथेरेपी",
+        clinic_sub: "& रिहैबिलिटेशन क्लिनिक, लालकुआं",
+        clinic_full: "कार्तिकेय फिजियोथेरेपी एंड रिहैबिलिटेशन क्लिनिक",
+        nav_conditions: "बीमारियाँ",
+        nav_treatments: "उपचार",
+        nav_about: "डॉक्टर के बारे में",
+        nav_location: "समय व पता",
+        nav_book: "अपॉइंटमेंट बुक करें",
+        hero_badge: "15+ वर्षों का विश्वसनीय क्लिनिकल अनुभव",
+        hero_title: "दर्द से पाएं स्थायी राहत — बिना अनावश्यक ऑपरेशन के",
+        hero_desc: "कार्तिकेय फिजियोथेरेपी एंड रिहैबिलिटेशन क्लिनिक, लालकुआं में कमर दर्द, सर्वाइकल, लकवा, घुटने के दर्द और फ्रैक्चर के बाद की जकड़न का आधुनिक मशीनों व विशेषज्ञ हाथों द्वारा सुरक्षित और वैज्ञानिक उपचार।",
+        btn_wa_book: "WhatsApp पर अपॉइंटमेंट बुक करें",
+        btn_call: "अभी कॉल करें",
+        stat_exp: "वर्षों का अनुभव",
+        stat_cond: "बीमारियों का उपचार",
+        stat_care: "व्यक्तिगत देखभाल",
+        stat_home: "होम विजिट सुविधा",
+        cond_kicker: "संपूर्ण फिजियोथेरेपी समाधान",
+        cond_title: "हम किन बीमारियों का इलाज करते हैं?",
+        cond_sub: "लगभग हर प्रकार की नस, हड्डी, जोड़ और मांसपेशी से जुड़ी समस्या का इलाज एक ही छत के नीचे। अपनी समस्या चुनें:",
+        book_this: "इसके लिए बुक करें →",
+        treat_kicker: "आधुनिक तकनीक व थेरेपी",
+        treat_title: "हमारी प्रमुख सेवाएं",
+        doc_name: "डॉ. विनोद शर्मा",
+        doc_role: "सीनियर फिजियोथेरेपिस्ट एवं न्यूरो-रिहैब विशेषज्ञ",
+        doc_exp_badge: "15+ वर्षों का अनुभव",
+        about_kicker: "क्लिनिक का परिचय",
+        about_title: "सही जांच, ईमानदार सलाह और तेज रिकवरी",
+        about_p1: "डॉ. विनोद शर्मा पिछले 15+ वर्षों से लालकुआं और आसपास के क्षेत्र में मरीजों की सेवा कर रहे हैं। हमारा मानना है कि हर मरीज की समस्या अलग होती है, इसलिए केवल मशीन लगाने के बजाय दर्द की जड़ समझकर एक्सरसाइज, मैनुअल थेरेपी और आधुनिक इलेक्ट्रोथेरेपी का सही संयोजन किया जाता है।",
+        about_b1: "लकवा (स्ट्रोक) व बुजुर्ग मरीजों के लिए विशेष रिहैब व चलने का प्रशिक्षण।",
+        about_b2: "साफ-सुथरा, सुरक्षित क्लिनिक वातावरण और किफायती शुल्क।",
+        about_b3: "जो मरीज क्लिनिक नहीं आ सकते, उनके लिए घर पर (Home Visit) थेरेपी सुविधा।",
+        book_title: "WhatsApp पर तुरंत अपॉइंटमेंट बुक करें",
+        book_sub: "नीचे जानकारी भरें — बटन दबाते ही आपका पूरा मैसेज सीधे हमारे WhatsApp पर तैयार होकर खुल जाएगा।",
+        f_name: "मरीज का नाम *",
+        ph_name: "अपना पूरा नाम लिखें",
+        f_age: "उम्र (वर्ष) *",
+        f_phone: "मोबाइल नंबर *",
+        ph_phone: "10 अंकों का मोबाइल नंबर",
+        f_date: "तारीख चुनें *",
+        f_slot: "पसंद का समय *",
+        slot_m: "सुबह (9:00 – दोपहर 1:00/2:00 लगभग)",
+        slot_e: "शाम (3:00 – 7:00 बजे)",
+        slot_s: "रविवार (पूर्व अपॉइंटमेंट)",
+        f_type: "विजिट का प्रकार *",
+        type_c: "क्लिनिक विजिट (Clinic Visit)",
+        type_h: "होम विजिट (घर पर इलाज)",
+        f_problem: "मुख्य समस्या / बीमारी",
+        ph_problem: "जैसे: कमर दर्द, सर्वाइकल, लकवा, घुटने का दर्द...",
+        f_note: "अतिरिक्त जानकारी (वैकल्पिक)",
+        ph_note: "दर्द कब से है या कोई अन्य जानकारी...",
+        btn_submit: "WhatsApp पर अपॉइंटमेंट भेजें",
+        loc_title: "क्लिनिक का समय व पता",
+        days_ms: "सोमवार से शनिवार",
+        time_m: "☀️ सुबह: 9:00 – दोपहर 1:00/2:00 बजे (लगभग)",
+        time_e: "🌆 शाम: 3:00 – शाम 7:00 बजे",
+        day_sun: "रविवार: केवल पूर्व अपॉइंटमेंट द्वारा",
+        full_addr: "कार्तिकेय फिजियोथेरेपी एंड रिहैबिलिटेशन क्लिनिक, रेलवे स्टेशन के पास, नैनीताल बैंक के सामने, लालकुआं, जिला नैनीताल, उत्तराखंड - 262402",
+        btn_dir: "🗺️ Google Maps पर रास्ता देखें",
+        btn_copy_addr: "📋 पता कॉपी करें",
+        faq_title: "अक्सर पूछे जाने वाले सवाल",
+        mob_call: "कॉल करें",
+        mob_wa: "WhatsApp बुक",
+        float_wa: "WhatsApp अपॉइंटमेंट",
+        open_now: "क्लिनिक अभी खुला है",
+        closed_now: "क्लिनिक अभी बंद है (सुबह 9:00 बजे खुलेगा)",
+        sun_status: "आज रविवार है — केवल पूर्व अपॉइंटमेंट द्वारा",
+        copied: "पता कॉपी हो गया है!",
+        num_alert: "कृपया कोड में CLINIC_WHATSAPP की जगह अपना असली 10 अंकों का नंबर डालें।"
+      },
+      en: {
+        lang_btn: "हिन्दी",
+        top_loc: "Near Railway Station, Opp. Nainital Bank, Lalkuan",
+        top_time: "🕒 9:00 AM–1:00/2:00 PM (Approx.) | 3:00–7:00 PM",
+        home_visit_badge: "🏠 Home Visit Available",
+        clinic_short: "Kartikeya Physiotherapy",
+        clinic_sub: "& Rehabilitation Clinic, Lalkuan",
+        clinic_full: "Kartikeya Physiotherapy & Rehabilitation Clinic",
+        nav_conditions: "Conditions",
+        nav_treatments: "Treatments",
+        nav_about: "About Doctor",
+        nav_location: "Timings & Map",
+        nav_book: "Book Appointment",
+        hero_badge: "15+ Years of Trusted Clinical Experience",
+        hero_title: "Lasting Relief from Pain — Without Unnecessary Surgery",
+        hero_desc: "Safe, scientific physiotherapy & neuro-rehabilitation in Lalkuan for back pain, cervical, paralysis, knee pain, and post-fracture stiffness using modern modalities and expert hands-on care.",
+        btn_wa_book: "Book Appointment on WhatsApp",
+        btn_call: "Call Now",
+        stat_exp: "Years Experience",
+        stat_cond: "Conditions Treated",
+        stat_care: "Personalized Care",
+        stat_home: "Home Visit Available",
+        cond_kicker: "Complete Physiotherapy Care",
+        cond_title: "Conditions We Treat",
+        cond_sub: "Almost every spine, joint, nerve, and muscle condition treated under one roof. Select a category below:",
+        book_this: "Book for this →",
+        treat_kicker: "Modern Technology & Therapy",
+        treat_title: "Our Key Treatments",
+        doc_name: "Dr. Vinod Sharma",
+        doc_role: "Senior Physiotherapist & Neuro-Rehab Specialist",
+        doc_exp_badge: "15+ Years Experience",
+        about_kicker: "About The Clinic",
+        about_title: "Accurate Assessment, Honest Advice & Faster Recovery",
+        about_p1: "Dr. Vinod Sharma has been serving patients in Lalkuan and nearby areas for over 15+ years. Every patient is unique, so instead of relying only on machines, we target the root cause of pain with the right blend of exercise, manual therapy, and modern electrotherapy.",
+        about_b1: "Specialized stroke/paralysis rehab, balance, and gait training.",
+        about_b2: "Clean, safe clinic environment with transparent & affordable care.",
+        about_b3: "Home visit physiotherapy available for patients unable to travel.",
+        book_title: "Book Appointment Instantly on WhatsApp",
+        book_sub: "Fill in your details below — tapping the button opens WhatsApp with your message ready to send.",
+        f_name: "Patient Name *",
+        ph_name: "Enter full name",
+        f_age: "Age (Years) *",
+        f_phone: "Mobile Number *",
+        ph_phone: "10-digit mobile number",
+        f_date: "Select Date *",
+        f_slot: "Preferred Time Slot *",
+        slot_m: "Morning (9:00 AM – 1:00/2:00 PM Approx.)",
+        slot_e: "Evening (3:00 PM – 7:00 PM)",
+        slot_s: "Sunday (Prior Appointment)",
+        f_type: "Visit Type *",
+        type_c: "Clinic Visit",
+        type_h: "Home Visit",
+        f_problem: "Main Problem / Condition",
+        ph_problem: "e.g., Back pain, Cervical, Paralysis, Knee pain...",
+        f_note: "Additional Note (Optional)",
+        ph_note: "How long have you had this pain...",
+        btn_submit: "Send Appointment on WhatsApp",
+        loc_title: "Clinic Timings & Address",
+        days_ms: "Monday to Saturday",
+        time_m: "☀️ Morning: 9:00 AM – 1:00/2:00 PM (Approx.)",
+        time_e: "🌆 Evening: 3:00 PM – 7:00 PM",
+        day_sun: "Sunday: By Prior Appointment Only",
+        full_addr: "Kartikeya Physiotherapy & Rehabilitation Clinic, Near Railway Station, Opposite Nainital Bank, Lalkuan, Dist. Nainital, Uttarakhand - 262402",
+        btn_dir: "🗺️ Get Directions on Google Maps",
+        btn_copy_addr: "📋 Copy Address",
+        faq_title: "Frequently Asked Questions",
+        mob_call: "Call Now",
+        mob_wa: "WhatsApp Book",
+        float_wa: "WhatsApp Appointment",
+        open_now: "Clinic is Open Now",
+        closed_now: "Clinic is Closed Now (Opens 9:00 AM)",
+        sun_status: "Today is Sunday — By Prior Appointment Only",
+        copied: "Address copied!",
+        num_alert: "Please replace CLINIC_WHATSAPP in the code with your real 10-digit number."
+      }
+    };
+
+    const categories = [
+      { id: 'all', hi: 'सभी (26+)', en: 'All (26+)' },
+      { id: 'spine', hi: 'कमर व गर्दन', en: 'Spine & Back' },
+      { id: 'joints', hi: 'जोड़ व हड्डी', en: 'Joints & Ortho' },
+      { id: 'neuro', hi: 'न्यूरो व लकवा', en: 'Neuro & Paralysis' },
+      { id: 'sports', hi: 'खेल व मांसपेशी', en: 'Sports & Muscle' },
+      { id: 'post', hi: 'ऑपरेशन बाद व अन्य', en: 'Post-Surgery & Others' }
+    ];
+
+    const conditions = [
+      { cat: 'spine', hi: 'स्लिप डिस्क (Slip Disc / PIVD)', en: 'Slip Disc / PIVD', d_hi: 'डिस्क खिसकने से कमर व पैरों में दर्द का इलाज।', d_en: 'Non-surgical relief for bulging or slipped discs.' },
+      { cat: 'spine', hi: 'सायटिका (Sciatica)', en: 'Sciatica', d_hi: 'कमर से पैर तक जाने वाला नस का तेज दर्द।', d_en: 'Radiating nerve pain from lower back down the leg.' },
+      { cat: 'spine', hi: 'सर्वाइकल स्पॉन्डिलोसिस', en: 'Cervical Spondylosis', d_hi: 'गर्दन में दर्द, जकड़न और हाथों में सुन्नपन।', d_en: 'Neck pain, stiffness, and tingling in arms.' },
+      { cat: 'spine', hi: 'कमर दर्द (Lower Back Pain)', en: 'Lower Back Pain', d_hi: 'पुराने या अचानक उठे कमर दर्द से स्थायी आराम।', d_en: 'Relief from acute or chronic lower back pain.' },
+      { cat: 'spine', hi: 'गर्दन दर्द व अकड़न', en: 'Neck Pain & Stiffness', d_hi: 'मोबाइल/कंप्यूटर या गलत तकिये से होने वाला दर्द।', d_en: 'Pain from posture, desk work, or muscle strain.' },
+      { cat: 'spine', hi: 'गलत पॉश्चर / कूबड़ सुधार', en: 'Posture Correction', d_hi: 'झुके हुए कंधों और रीढ़ की सही बनावट हेतु थेरेपी।', d_en: 'Targeted exercises for hunchback and alignment.' },
+
+      { cat: 'joints', hi: 'घुटने का दर्द / गठिया (OA)', en: 'Knee Pain & Osteoarthritis', d_hi: 'चलने व सीढ़ी चढ़ने में होने वाले घुटने के दर्द का उपचार।', d_en: 'Pain management and strengthening for arthritic knees.' },
+      { cat: 'joints', hi: 'फ्रोजन शोल्डर (Frozen Shoulder)', en: 'Frozen Shoulder', d_hi: 'जाम हुए कंधे की जकड़न खोलना व हाथ ऊपर उठाने में मदद।', d_en: 'Restoring mobility and relieving stiff shoulders.' },
+      { cat: 'joints', hi: 'कंधे का दर्द (Rotator Cuff)', en: 'Shoulder Pain', d_hi: 'कंधे की मांसपेशी में खिंचाव या सूजन का इलाज।', d_en: 'Rehab for shoulder impingement and tendon strain.' },
+      { cat: 'joints', hi: 'एड़ी का दर्द (Heel Pain)', en: 'Heel Pain / Plantar Fasciitis', d_hi: 'सुबह उठते ही एड़ी में चुभने वाले दर्द का समाधान।', d_en: 'Relief from sharp morning heel and arch pain.' },
+      { cat: 'joints', hi: 'टेनिस / गोल्फर एल्बो', en: 'Tennis & Golfer’s Elbow', d_hi: 'कोहनी के बाहरी या अंदरूनी हिस्से में दर्द।', d_en: 'Targeted therapy for elbow tendonitis.' },
+      { cat: 'joints', hi: 'कलाई का दर्द / कार्पल टनल', en: 'Wrist Pain / Carpal Tunnel', d_hi: 'कलाई में दर्द और उंगलियों में झुनझुनाहट।', d_en: 'Relief for wrist strain and nerve compression.' },
+      { cat: 'joints', hi: 'टखने की मोच (Ankle Sprain)', en: 'Ankle Sprain', d_hi: 'सूजन कम करना और टखने को दोबारा मजबूत बनाना।', d_en: 'Faster healing and stability after ankle twists.' },
+      { cat: 'joints', hi: 'कूल्हे का दर्द (Hip Pain)', en: 'Hip Pain', d_hi: 'जोड़ों की जकड़न और चलने में लचक का इलाज।', d_en: 'Mobility and pain relief for hip joint issues.' },
+
+      { cat: 'neuro', hi: 'लकवा / पैरालिसिस रिहैब', en: 'Stroke / Paralysis Rehab', d_hi: 'दोबारा चलने, संतुलन बनाने और हाथ-पैर चलाने का प्रशिक्षण।', d_en: 'Gait training, balance, and functional recovery.' },
+      { cat: 'neuro', hi: 'चेहरे का लकवा (Bell’s Palsy)', en: 'Bell’s Palsy (Facial Paralysis)', d_hi: 'चेहरे की नसों को सक्रिय करने की विशेष थेरेपी।', d_en: 'Muscle stimulation and facial retraining exercises.' },
+      { cat: 'neuro', hi: 'पार्किंसंस रोग रिहैब', en: 'Parkinson’s Disease Rehab', d_hi: 'चाल, संतुलन और रोज़मर्रा के कामों में सुधार।', d_en: 'Improving balance, stride, and daily independence.' },
+      { cat: 'neuro', hi: 'नस दबना व झुनझुनाहट', en: 'Nerve Compression', d_hi: 'हाथ-पैर सुन्न पड़ने या चींटी काटने जैसा अहसास।', d_en: 'Decompression exercises for pinched nerves.' },
+      { cat: 'neuro', hi: 'चक्कर आना (Vertigo)', en: 'Vertigo / Dizziness', d_hi: 'करवट बदलने या उठने पर आने वाले चक्कर की थेरेपी।', d_en: 'Vestibular rehab and balancing maneuvers.' },
+
+      { cat: 'sports', hi: 'ACL / PCL लिगामेंट चोट', en: 'ACL / PCL Ligament Injury', d_hi: 'घुटने की लिगामेंट चोट व ऑपरेशन के बाद की रिकवरी।', d_en: 'Pre and post-op knee ligament rehabilitation.' },
+      { cat: 'sports', hi: 'मांसपेशी खिंचाव / मोच', en: 'Muscle Pull & Strain', d_hi: 'जिम, खेल या भारी सामान उठाने से आई चोट।', d_en: 'Rapid recovery for torn or strained muscles.' },
+      { cat: 'sports', hi: 'मेनिस्कस चोट (Meniscus Tear)', en: 'Meniscus Tear', d_hi: 'घुटने की गद्दी की चोट में दर्द व सूजन नियंत्रण।', d_en: 'Strengthening and stabilization for knee cartilage.' },
+
+      { cat: 'post', hi: 'फ्रैक्चर के बाद जकड़न', en: 'Post-Fracture Stiffness', d_hi: 'प्लास्टर कटने के बाद जाम हुए जोड़ को दोबारा खोलना।', d_en: 'Restoring full joint range after cast removal.' },
+      { cat: 'post', hi: 'घुटना/कूल्हा प्रत्यारोपण बाद', en: 'Post-TKR / THR Rehab', d_hi: 'ऑपरेशन के बाद सुरक्षित चलना व सीढ़ी चढ़ना सिखाना।', d_en: 'Guided recovery after knee or hip replacement.' },
+      { cat: 'post', hi: 'बुजुर्गों की देखभाल (Geriatric)', en: 'Elderly / Geriatric Care', d_hi: 'गिरने से बचाव, जोड़ों की मजबूती और सक्रिय जीवन।', d_en: 'Fall prevention, strength, and active aging.' },
+      { cat: 'post', hi: 'छाती / सांस की फिजियोथेरेपी', en: 'Chest Physiotherapy', d_hi: 'बलगम निकालने और फेफड़ों की क्षमता बढ़ाने की थेरेपी।', d_en: 'Breathing exercises and airway clearance.' }
+    ];
+
+    const treatments = [
+      { icon: '⚡', hi: 'IFT / TENS इलेक्ट्रोथेरेपी', en: 'IFT / TENS Electrotherapy', d_hi: 'दर्द और सूजन को तुरंत कम करने की आधुनिक मशीन।', d_en: 'Modern pain and swelling relief currents.' },
+      { icon: '〰️', hi: 'अल्ट्रासाउंड थेरेपी', en: 'Ultrasound Therapy', d_hi: 'गहरी मांसपेशियों और नसों की सिकाई व हीलिंग।', d_en: 'Deep tissue healing for chronic stiffness.' },
+      { icon: '🤲', hi: 'मैनुअल थेरेपी', en: 'Manual Therapy', d_hi: 'विशेषज्ञ हाथों द्वारा जाम जोड़ों को खोलना।', d_en: 'Hands-on joint mobilization techniques.' },
+      { icon: '🛠️', hi: 'IASTM थेरेपी', en: 'IASTM Soft Tissue', d_hi: 'मांसपेशियों की गांठ और जकड़न के लिए विशेष टूल।', d_en: 'Instrument-assisted soft tissue release.' },
+      { icon: '🧠', hi: 'न्यूरो-रिहैबिलिटेशन', en: 'Neuro-Rehabilitation', d_hi: 'लकवा व नसों के मरीजों के लिए चलने व संतुलन का अभ्यास।', d_en: 'Gait, balance, and stair training for stroke.' },
+      { icon: '🏋️', hi: 'एक्सरसाइज व ट्रैक्शन', en: 'Exercise & Traction', d_hi: 'दबी नसों को खोलने और मांसपेशी मजबूत करने की कसरत।', d_en: 'Targeted rehab workouts and spinal traction.' },
+      { icon: '🩹', hi: 'काइनेसियो टेपिंग', en: 'Kinesio Taping', d_hi: 'जोड़ों व मांसपेशियों को सपोर्ट और दर्द से राहत।', d_en: 'Supportive taping for sports and joint pain.' },
+      { icon: '🏠', hi: 'होम विजिट फिजियोथेरेपी', en: 'Home Visit Care', d_hi: 'चलने में असमर्थ मरीजों के लिए घर पर ही पूरा इलाज।', d_en: 'Complete physiotherapy sessions at your home.' }
+    ];
+
+    const faqs = [
+      { q_hi: 'क्या फिजियोथेरेपी के लिए डॉक्टर का पर्चा ज़रूरी है?', q_en: 'Do I need a doctor’s prescription?', a_hi: 'नहीं, आप सीधे क्लिनिक आ सकते हैं। यदि आपके पास पहले का एक्स-रे, MRI या कोई रिपोर्ट हो तो कृपया साथ लाएं।', a_en: 'No, you can visit directly. Please bring any previous X-ray, MRI, or medical reports if available.' },
+      { q_hi: 'एक सेशन में कितना समय लगता है?', q_en: 'How long does one session take?', a_hi: 'आमतौर पर एक सेशन 30 से 45 मिनट का होता है, जो मरीज की समस्या और ज़रूरत पर निर्भर करता है।', a_en: 'Usually 30 to 45 minutes, depending on the patient’s condition and required therapy.' },
+      { q_hi: 'क्या आप घर पर (Home Visit) आकर इलाज करते हैं?', q_en: 'Do you provide Home Visit physiotherapy?', a_hi: 'जी हाँ, लकवा (पैरालिसिस), ऑपरेशन के बाद या बुजुर्ग मरीजों के लिए लालकुआं क्षेत्र में होम विजिट सुविधा उपलब्ध है।', a_en: 'Yes, home visits are available in the Lalkuan area for stroke, post-surgery, and elderly patients.' },
+      { q_hi: 'क्या रविवार को क्लिनिक खुला रहता है?', q_en: 'Is the clinic open on Sundays?', a_hi: 'रविवार को क्लिनिक केवल पूर्व अपॉइंटमेंट (Prior Appointment) द्वारा ही खोला जाता है। कृपया पहले WhatsApp या कॉल करें।', a_en: 'On Sundays, the clinic is open by prior appointment only. Please call or WhatsApp in advance.' }
+    ];
+
+    function updateContactLinks() {
+      document.querySelectorAll('.call-link').forEach(el => {
+        el.href = `tel:${CLINIC_PHONE}`;
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'hi' ? 'en' : 'hi';
+      document.documentElement.lang = currentLang;
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const t = i18n[currentLang];
+      document.getElementById('langLabel').textContent = t.lang_btn;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key]) el.placeholder = t[key];
+      });
+      renderTabs();
+      renderConditions();
+      renderTreatments();
+      renderFaqs();
+      updateLiveStatus();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = categories.map(c => `
+        <button onclick="setCategory('${c.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ${activeCategory === c.id ? 'tab-active shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:border-brand-600'}">
+          ${currentLang === 'hi' ? c.hi : c.en}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(id) {
+      activeCategory = id;
+      renderTabs();
+      renderConditions();
+    }
+
+    function renderConditions() {
+      const grid = document.getElementById('conditionsGrid');
+      const filtered = activeCategory === 'all' ? conditions : conditions.filter(c => c.cat === activeCategory);
+      grid.innerHTML = filtered.map(c => {
+        const title = currentLang === 'hi' ? c.hi : c.en;
+        const desc = currentLang === 'hi' ? c.d_hi : c.d_en;
+        const safeTitle = title.replace(/'/g, "\\'");
+        return `
+          <div class="card-hover bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">${title}</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">${desc}</p>
+            </div>
+            <button onclick="selectCondition('${safeTitle}')" class="mt-4 text-left text-xs sm:text-sm font-bold text-brand-700 hover:text-brand-900 cursor-pointer">
+              ${i18n[currentLang].book_this}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCondition(name) {
+      document.getElementById('pProblem').value = name;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('pName').focus(), 500);
+    }
+
+    function renderTreatments() {
+      const grid = document.getElementById('treatmentsGrid');
+      grid.innerHTML = treatments.map(tr => `
+        <div class="card-hover bg-white border border-slate-200 rounded-2xl p-5">
+          <div class="text-3xl mb-3">${tr.icon}</div>
+          <h3 class="font-extrabold text-slate-900 text-base">${currentLang === 'hi' ? tr.hi : tr.en}</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1.5">${currentLang === 'hi' ? tr.d_hi : tr.d_en}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = faqs.map(f => `
+        <details class="group bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3 text-sm sm:text-base">
+            <span>${currentLang === 'hi' ? f.q_hi : f.q_en}</span>
+            <span class="text-brand-700 font-extrabold text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">${currentLang === 'hi' ? f.a_hi : f.a_en}</p>
+        </details>
+      `).join('');
+    }
+
+    function updateLiveStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Sun
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      const t = i18n[currentLang];
+
+      if (day === 0) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        txt.textContent = t.sun_status;
+      } else if ((mins >= 540 && mins <= 840) || (mins >= 900 && mins <= 1140)) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+        txt.textContent = t.open_now;
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        txt.textContent = t.closed_now;
+      }
+    }
+
+    function copyAddress() {
+      navigator.clipboard.writeText(i18n[currentLang].full_addr).then(() => {
+        alert(i18n[currentLang].copied);
+      });
+    }
+
+    function submitWhatsApp(e) {
+      e.preventDefault();
+      if (CLINIC_WHATSAPP.includes('X')) {
+        alert(i18n[currentLang].num_alert);
+        return;
+      }
+      const name = document.getElementById('pName').value.trim();
+      const age = document.getElementById('pAge').value.trim();
+      const phone = document.getElementById('pPhone').value.trim();
+      const date = document.getElementById('pDate').value;
+      const slot = document.getElementById('pSlot').value;
+      const type = document.getElementById('pType').value;
+      const problem = document.getElementById('pProblem').value.trim() || 'Not specified';
+      const note = document.getElementById('pNote').value.trim() || '-';
+
+      const msg = `*नया अपॉइंटमेंट अनुरोध (Appointment Request)*%0A` +
+                  `🏥 *कार्तिकेय फिजियोथेरेपी क्लिनिक, लालकुआं*%0A%0A` +
+                  `👤 *नाम:* ${encodeURIComponent(name)}%0A` +
+                  `🎂 *उम्र:* ${encodeURIComponent(age)} वर्ष%0A` +
+                  `📞 *मोबाइल:* ${encodeURIComponent(phone)}%0A` +
+                  `📅 *तारीख:* ${encodeURIComponent(date)}%0A` +
+                  `🕒 *समय:* ${encodeURIComponent(slot)}%0A` +
+                  `📍 *विजिट:* ${encodeURIComponent(type)}%0A` +
+                  `🩺 *समस्या:* ${encodeURIComponent(problem)}%0A` +
+                  `📝 *नोट:* ${encodeURIComponent(note)}`;
+
+      window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${msg}`, '_blank');
+    }
+
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('pDate').setAttribute('min', today);
+    document.getElementById('pDate').value = today;
+
+    updateContactLinks();
+    applyTranslations();
+  </script>
+</body>
+</html>
